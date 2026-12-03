@@ -17,6 +17,7 @@ OC.L10N.register(
     "CPU info not available" : "CPU informazioa ez dago eskuragarri",
     "Current usage" : "Gaur egungo erabilera",
     "Load average" : "Batez besteko karga",
+    "Skipped" : "Saltatua",
     "Warning" : "Abisua",
     "Value" : "Balioa",
     "Setting" : "Ezarpena",
