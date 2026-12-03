@@ -59,6 +59,7 @@ OC.L10N.register(
     "Job" : "Taak",
     "When" : "Wanneer",
     "Details" : "Details",
+    "Succeeded" : "Geslaagd",
     "Failed" : "Mislukt",
     "Running" : "Hardlopen",
     "Memory" : "Geheugen",
