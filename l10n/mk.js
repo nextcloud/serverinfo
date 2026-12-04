@@ -252,7 +252,7 @@ OC.L10N.register(
     "Max active processes:" : "Максимално активни процеси:",
     "Max children reached:" : "Максимален број на потпроцеси:",
     "CPU" : "Процесор",
-    "Swap" : "Замени",
+    "Swap" : "Swap меморија",
     "Resource usage" : "Искористување на ресурси",
     "Resource usage not available" : "Искористеноста на ресурси не е достапно",
     "Monitoring pages" : "Следени страни",
