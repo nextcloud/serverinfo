@@ -13,8 +13,10 @@ use OCA\ServerInfo\Collector\BackgroundJobs;
 use OCA\ServerInfo\Collector\Cron;
 use OCA\ServerInfo\LiveData;
 use OCA\ServerInfo\PhpInfoResponse;
+use OCA\ServerInfo\Settings\AdminSettings;
 use OCA\ServerInfo\StaticData;
 use OCP\AppFramework\Controller;
+use OCP\AppFramework\Http\Attribute\AuthorizedAdminSetting;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\NotFoundResponse;
 use OCP\AppFramework\Http\Response;
@@ -37,6 +39,7 @@ class PageController extends Controller {
 	/**
 	 * One-time snapshot of static/slow-changing server data for the admin page.
 	 */
+	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	public function data(): JSONResponse {
 		return new JSONResponse($this->staticData->getData());
 	}
@@ -44,6 +47,7 @@ class PageController extends Controller {
 	/**
 	 * request data update
 	 */
+	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	public function update(): JSONResponse {
 		return new JSONResponse($this->liveData->getData());
 	}
@@ -52,6 +56,7 @@ class PageController extends Controller {
 	 * Data cheap enough to re-read every minute. Anything scanning a large
 	 * table belongs in data() instead.
 	 */
+	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	public function periodic(): JSONResponse {
 		return new JSONResponse([
 			'cron' => $this->cron->get(),
@@ -62,6 +67,7 @@ class PageController extends Controller {
 	/**
 	 * @NoCSRFRequired
 	 */
+	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	public function phpinfo(): Response {
 		if ($this->config->getAppValue($this->appName, 'phpinfo', 'no') === 'yes') {
 			return new PhpInfoResponse();
