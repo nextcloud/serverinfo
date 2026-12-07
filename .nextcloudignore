@@ -16,7 +16,6 @@
 /node_modules
 /psalm.xml
 /README.md
-/REUSE.toml
 /src
 /tests
 /vendor-bin
