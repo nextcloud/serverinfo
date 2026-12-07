@@ -421,7 +421,7 @@ OC.L10N.register(
     "The operating system status could not be loaded." : "Der Betriebssystemstatus konnte nicht geladen werden.",
     "Try again" : "Erneut versuchen",
     "Not checked yet" : "Noch nicht überprüft",
-    "The operating system is checked once an hour by the background jobs when they run from system cron. You can also check it right now." : "Das Betriebssystem wird einmal stündlich von den Hintergrund-Jobs überprüft, wenn diese über den System-Cron-Dienst ausgeführt werden. Sie können die Überprüfung auch sofort manuell anstoßen.",
+    "The operating system is checked once an hour by the background jobs when they run from system cron. You can also check it right now." : "Das Betriebssystem wird einmal stündlich von den Hintergrund-Jobs überprüft, wenn diese über den System-Cron-Dienst ausgeführt werden. Du kannst die Überprüfung auch sofort manuell anstoßen.",
     "The Monitoring app runs in restricted mode, so the operating system is not inspected." : "Die Monitoring-App läuft im eingeschränkten Modus, sodass das Betriebssystem nicht untersucht wird.",
     "Only Linux systems are checked. This server runs {os}." : "Es werden nur Linux-Systeme überprüft. Auf diesem Server läuft {os}.",
     "Until then, run \"occ serverinfo:os-status --refresh\" on the server to check it now." : "Bis dahin auf dem Server den Befehl \"occ serverinfo:os-status --refresh\" ausführen, um dies jetzt zu überprüfen.",
