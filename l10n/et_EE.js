@@ -333,6 +333,7 @@ OC.L10N.register(
     "Warning before (days)" : "Ennetav hoiatus (päevades)",
     "The error threshold cannot come before the warning threshold." : "Vealävend ei saa olla enne hoiatuslävendit.",
     "Enter a whole number of days between 0 and {max}." : "Sisesta päevad täisarvuna vahemikust 0 kuni {max}.",
+    "Notify administrators when a warning or error appears" : "Hoiatuse või vea puhul teavita peakasutajaid",
     "The settings could not be saved." : "Nende seadistuste salvestamine ei õnnestunud.",
     "Restore defaults" : "Taasta vaikimisi väärtused",
     "Security" : "Turvalisus",
