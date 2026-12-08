@@ -19,8 +19,10 @@ use OCA\ServerInfo\Database\RuleSet;
 use OCA\ServerInfo\Database\RuleSet\Mysql as MysqlRuleSet;
 use OCA\ServerInfo\Database\RuleSet\Postgres as PostgresRuleSet;
 use OCA\ServerInfo\Database\Snapshot;
+use OCA\ServerInfo\Settings\AdminSettings;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
+use OCP\AppFramework\Http\Attribute\AuthorizedAdminSetting;
 use OCP\AppFramework\Http\Attribute\PasswordConfirmationRequired;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\IConfig;
@@ -64,6 +66,7 @@ class DatabaseController extends Controller {
 	 * page asks once when it is first opened, so there is nothing to rate-limit
 	 * beyond what admin-only access already gives us.
 	 */
+	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	public function check(): JSONResponse {
 		// PHP holds the session lock for the whole request, and this one takes
 		// seconds while the page keeps polling its live values. Without letting
@@ -119,6 +122,7 @@ class DatabaseController extends Controller {
 	 * Nextcloud request cycle, which dwarfs the queries themselves, so asking
 	 * for the metrics and timing the round trip together halves the traffic.
 	 */
+	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	public function live(): JSONResponse {
 		// Held for the length of the request otherwise, which would make the
 		// page's own polling queue up behind it. Nothing below writes to it.
@@ -139,6 +143,7 @@ class DatabaseController extends Controller {
 	 * The optional connection used instead of Nextcloud's own, so that the
 	 * checks can be run as a user with rights Nextcloud's does not need.
 	 */
+	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	public function settings(): JSONResponse {
 		return new JSONResponse(['override' => $this->override()]);
 	}
