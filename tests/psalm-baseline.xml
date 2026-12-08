@@ -171,11 +171,6 @@
       <code><![CDATA[AdminSection]]></code>
     </UnusedClass>
   </file>
-  <file src="lib/Settings/AdminSettings.php">
-    <UnusedClass>
-      <code><![CDATA[AdminSettings]]></code>
-    </UnusedClass>
-  </file>
   <file src="lib/SetupChecks/DatabaseChecks.php">
     <PossiblyUnusedMethod>
       <code><![CDATA[__construct]]></code>

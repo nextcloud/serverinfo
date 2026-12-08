@@ -10,6 +10,7 @@
 			<div class="database-view__heading">
 				<SectionHeading :icon="Database" :title="t('serverinfo', 'Database checks')" />
 				<NcButton
+					v-if="canManageDatabaseSettings"
 					variant="tertiary"
 					:title="t('serverinfo', 'Database connection settings')"
 					:aria-label="t('serverinfo', 'Database connection settings')"
@@ -106,6 +107,7 @@ const props = defineProps<{ active: boolean }>()
 
 const check = ref<DatabaseCheck | null>(null)
 const override = ref<DatabaseOverride | null>(null)
+const canManageDatabaseSettings = ref(false)
 const loading = ref(false)
 const error = ref('')
 const settingsOpen = ref(false)
@@ -162,7 +164,8 @@ async function reload() {
 			axios.get(generateUrl('/apps/serverinfo/database/settings')),
 		])
 		check.value = checkResponse.data
-		override.value = settingsResponse.data.override
+		canManageDatabaseSettings.value = settingsResponse.data.canManage === true
+		override.value = settingsResponse.data.override ?? null
 	} catch (caught) {
 		// TRANSLATORS: Shown when the database checks could not be run at all
 		error.value = t('serverinfo', 'The database checks could not be run.') + ' ' + String(caught)

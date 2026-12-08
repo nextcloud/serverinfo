@@ -21,13 +21,17 @@ use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\NotFoundResponse;
 use OCP\AppFramework\Http\Response;
 use OCP\IConfig;
+use OCP\IGroupManager;
 use OCP\IRequest;
+use OCP\IUserSession;
 
 class PageController extends Controller {
 	public function __construct(
 		string $appName,
 		IRequest $request,
 		private IConfig $config,
+		private IGroupManager $groupManager,
+		private ?IUserSession $userSession,
 		private StaticData $staticData,
 		private LiveData $liveData,
 		private Cron $cron,
@@ -41,7 +45,10 @@ class PageController extends Controller {
 	 */
 	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	public function data(): JSONResponse {
-		return new JSONResponse($this->staticData->getData());
+		$data = $this->staticData->getData();
+		$data['phpinfo'] = $data['phpinfo'] && $this->isFullAdmin();
+
+		return new JSONResponse($data);
 	}
 
 	/**
@@ -67,11 +74,17 @@ class PageController extends Controller {
 	/**
 	 * @NoCSRFRequired
 	 */
-	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	public function phpinfo(): Response {
+		// phpinfo can expose environment variables and paths, so it stays full-admin.
 		if ($this->config->getAppValue($this->appName, 'phpinfo', 'no') === 'yes') {
 			return new PhpInfoResponse();
 		}
 		return new NotFoundResponse();
+	}
+
+	private function isFullAdmin(): bool {
+		$user = $this->userSession?->getUser();
+
+		return $user !== null && $this->groupManager->isAdmin($user->getUID());
 	}
 }

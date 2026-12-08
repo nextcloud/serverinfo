@@ -26,8 +26,10 @@ use OCP\AppFramework\Http\Attribute\AuthorizedAdminSetting;
 use OCP\AppFramework\Http\Attribute\PasswordConfirmationRequired;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\IConfig;
+use OCP\IGroupManager;
 use OCP\IRequest;
 use OCP\ISession;
+use OCP\IUserSession;
 use OCP\Security\ICredentialsManager;
 use Psr\Log\LoggerInterface;
 use SensitiveParameter;
@@ -47,6 +49,8 @@ class DatabaseController extends Controller {
 		private IConfig $config,
 		private ICredentialsManager $credentials,
 		private ISession $session,
+		private IGroupManager $groupManager,
+		private ?IUserSession $userSession,
 		private DatabaseProbe $probe,
 		private LiveMetrics $liveMetrics,
 		private Advisor $advisor,
@@ -161,7 +165,15 @@ class DatabaseController extends Controller {
 	 */
 	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	public function settings(): JSONResponse {
-		return new JSONResponse(['override' => $this->override()]);
+		// Delegation covers the read-only checks, not the stored override connection.
+		if (!$this->isFullAdmin()) {
+			return new JSONResponse(['canManage' => false]);
+		}
+
+		return new JSONResponse([
+			'canManage' => true,
+			'override' => $this->override(),
+		]);
 	}
 
 	#[PasswordConfirmationRequired]
@@ -264,6 +276,12 @@ class DatabaseController extends Controller {
 			'passwordSet' => $host !== ''
 				&& $this->credentials->retrieve('', Application::APP_ID . ':override.password') !== null,
 		];
+	}
+
+	private function isFullAdmin(): bool {
+		$user = $this->userSession?->getUser();
+
+		return $user !== null && $this->groupManager->isAdmin($user->getUID());
 	}
 
 	private function ruleSetFor(Snapshot $snapshot): RuleSet {
