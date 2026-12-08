@@ -69,7 +69,7 @@ OC.L10N.register(
     "All database checks pass." : "Alle Datenbanküberprüfungen bestanden.",
     "_No database problems found. %n tuning hint is available. {link}_::_No database problems found. %n tuning hints are available. {link}_" : ["Kein Datenbankprobleme gefunden. %n Tuning-Hinweis ist verfügbar. {link}","Keine Datenbankprobleme gefunden. %n Optimierungshinweise sind verfügbar. {link}"],
     "_%n database check is failing. {link}_::_%n database checks are failing. {link}_" : ["%n Datenbanküberprüfung ist fehlgeschlagen. {link}","%n Datenbanküberprüfungen sind fehlgeschlagen. {link}"],
-    "Show the findings…" : "Zeige Ergebnisse an …",
+    "Show the findings…" : "Ergebnisse anzeigen …",
     "Operating system reboot and restarts" : "Neustart des Betriebssystems",
     "Operating system support" : "Betriebssystemunterstützung",
     "Operating system updates" : "Betriebssystemaktualisierungen",
