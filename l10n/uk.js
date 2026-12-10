@@ -111,6 +111,7 @@ OC.L10N.register(
     "IPv6:" : "IPv6:",
     "{used} of {total}" : "{used} із {total}",
     "Keys" : "Ключі",
+    "{used} of {max}" : "{used} з {max}",
     "Disabled" : "Вимкнено",
     "seconds" : "секунд",
     "Yes" : "Так",

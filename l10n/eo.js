@@ -53,6 +53,7 @@ OC.L10N.register(
     "CPU" : "Ĉefprocesoro",
     "Shares" : "Kunhavoj",
     "Users:" : "Uzantoj:",
+    "Average" : "Mezumo",
     "Temperature" : "Temperaturo",
     "OK" : "OK",
     "Error" : "Eraro",
