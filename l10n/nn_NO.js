@@ -29,6 +29,8 @@ OC.L10N.register(
     "Authentication" : "Godkjenning",
     "Hostname" : "Vertsnamn",
     "Disabled" : "Deaktivert",
+    "Yes" : "Ja",
+    "No" : "Nei",
     "Unlimited" : "Ubegrensa",
     "Version" : "Utgåve",
     "Upload max size:" : "Maks opplastning storleik:",

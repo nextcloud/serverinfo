@@ -109,6 +109,7 @@ OC.L10N.register(
     "IPv6:" : "IPv6:",
     "{used} of {total}" : "{used} iš {total}",
     "Keys" : "Raktai",
+    "{used} of {max}" : "{used} iš {max}",
     "Disabled" : "Išjungta",
     "seconds" : "sekundes",
     "Yes" : "Taip",
