@@ -1,6 +1,7 @@
 OC.L10N.register(
     "serverinfo",
     {
+    "View" : "Pogledaj",
     "Mode" : "Režim",
     "Never" : "Nikad",
     "Warning" : "Upozorenje",
@@ -12,6 +13,7 @@ OC.L10N.register(
     "User" : "Korisnik",
     "Cancel" : "Poništi",
     "Save" : "Sačuvaj",
+    "Copy to clipboard" : "Kopiraj u ostavu",
     "Close" : "Zatvori",
     "Files" : "Fajlovi",
     "Details" : "Detalji",

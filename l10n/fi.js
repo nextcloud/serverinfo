@@ -68,6 +68,7 @@ OC.L10N.register(
     "IPv6:" : "IPv6:",
     "{used} of {total}" : "{used}/{total}",
     "Keys" : "Avaimet",
+    "{used} of {max}" : "{used}/{max}",
     "Disabled" : "Pois käytöstä",
     "seconds" : "sekuntia",
     "Yes" : "Kyllä",
