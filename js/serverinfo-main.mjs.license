@@ -79,16 +79,16 @@ This file is generated from multiple sources. Included packages:
 	- version: 6.0.10
 	- license: MIT
 - @vue/reactivity
-	- version: 3.5.44
+	- version: 3.5.46
 	- license: MIT
 - @vue/runtime-core
-	- version: 3.5.44
+	- version: 3.5.46
 	- license: MIT
 - @vue/runtime-dom
-	- version: 3.5.44
+	- version: 3.5.46
 	- license: MIT
 - @vue/shared
-	- version: 3.5.44
+	- version: 3.5.46
 	- license: MIT
 - @vueuse/core
 	- version: 15.0.0
