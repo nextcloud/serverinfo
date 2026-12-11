@@ -11,6 +11,7 @@ namespace OCA\ServerInfo\Controller;
 
 use Doctrine\DBAL\DriverManager;
 use OCA\ServerInfo\AppInfo\Application;
+use OCA\ServerInfo\AuditLog\AuditLogger;
 use OCA\ServerInfo\Database\Advisor;
 use OCA\ServerInfo\Database\CheckSummary;
 use OCA\ServerInfo\Database\DatabaseProbe;
@@ -52,6 +53,7 @@ class DatabaseController extends Controller {
 		private MysqlRuleSet $mysqlRules,
 		private PostgresRuleSet $postgresRules,
 		private LoggerInterface $logger,
+		private AuditLogger $auditLogger,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -154,6 +156,7 @@ class DatabaseController extends Controller {
 		?string $password = null,
 		?bool $clearPassword = false,
 	): JSONResponse {
+		$before = $this->override();
 		if ($host !== null) {
 			$host = trim($host);
 			if ($host !== '' && !$this->probe->isHostAllowed($host)) {
@@ -176,13 +179,21 @@ class DatabaseController extends Controller {
 			$this->config->setAppValue(Application::APP_ID, 'override.driver', $driver);
 		}
 
+		$passwordChanged = false;
 		if ($password !== null && $password !== '') {
 			$this->credentials->store('', Application::APP_ID . ':override.password', $password);
-		} elseif ($clearPassword === true) {
-			$this->credentials->delete('', Application::APP_ID . ':override.password');
+			$passwordChanged = true;
+		} elseif ($clearPassword === true
+			&& $this->credentials->delete('', Application::APP_ID . ':override.password') > 0) {
+			$this->auditLogger->databaseOverridePasswordDeleted();
 		}
 
-		return new JSONResponse(['override' => $this->override()]);
+		$override = $this->override();
+		if ($passwordChanged || $this->connectionChanged($before, $override)) {
+			$this->auditLogger->databaseOverrideUpdated($override, $passwordChanged);
+		}
+
+		return new JSONResponse(['override' => $override]);
 	}
 
 	/**
@@ -228,8 +239,13 @@ class DatabaseController extends Controller {
 		}
 	}
 
+	private function connectionChanged(array $before, array $after): bool {
+		unset($before['passwordSet'], $after['passwordSet']);
+		return $before !== $after;
+	}
+
 	/**
-	 * @return array<string, mixed> the stored override, never the password
+	 * @return array{host: string, port: int, user: string, database: string, driver: string, passwordSet: bool} the stored override, never the password
 	 */
 	private function override(): array {
 		$host = $this->config->getAppValue(Application::APP_ID, 'override.host', '');

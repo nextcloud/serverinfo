@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace OCA\ServerInfo\Tests\Database;
 
+use OCA\ServerInfo\AuditLog\AuditLogger;
 use OCA\ServerInfo\Controller\DatabaseController;
 use OCA\ServerInfo\Database\Advisor;
 use OCA\ServerInfo\Database\CheckSummary;
@@ -52,6 +53,7 @@ class DatabaseControllerLiveTest extends \Test\TestCase {
 			new Mysql(),
 			new Postgres(),
 			$this->logger,
+			$this->createMock(AuditLogger::class),
 		);
 	}
 
