@@ -23,3 +23,4 @@ abcb8206c3f6c5a9dc86cccf57846bfc update-nextcloud-ocp-approve-merge.yml
 ea52a16c71081514a41df3e15364ef82 ai-policy.yml
 0266f2b4d477572048b481e3c6599435 command-compile.yml
 7f5c338bf6313e616fc490eb0fce6046 node-test.yml
+180cf792b17b83632f811be6714d8298 block-stable-migrations.yml
