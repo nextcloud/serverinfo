@@ -78,7 +78,7 @@ OC.L10N.register(
     "%1$d hours, %2$d minutes, %3$d seconds" : "%1$d uur, %2$d minuten, %3$d seconden",
     "Monitoring" : "Monitoren",
     "Monitoring app with useful server information" : "Monitoringapp met nuttige serverinformatie",
-    "Provides useful server information, such as CPU load, RAM usage, disk usage, number of users, etc. Shows pending operating system updates, required reboots and service restarts, and how long the Linux distribution is still supported." : "Geeft nuttige informatie over de server, zoals CPU-belasting, RAM-gebruik, schijfgebruik en aantal gebruikers. Toont openstaande updates van het besturingssysteem, of opnieuw opstarten en herstarten van diensten nodig is, en hoelang de Linux-distributie nog wordt ondersteund.",
+    "Provides useful server information, such as CPU load, RAM usage, disk usage, number of users, etc. Shows pending operating system updates, required reboots and service restarts, and how long the Linux distribution is still supported." : "Geeft nuttige informatie over de server, zoals CPU-belasting, RAM-gebruik, schijfgebruik en aantal gebruikers. Geeft weer welke updates van het besturingssysteem openstaan, of opnieuw opstarten en herstarten van diensten nodig is, en hoelang de Linux-distributie nog wordt ondersteund.",
     "{0}% of your subscription quota" : "{0}% van het quotum van je abonnement",
     "{0}% of all users" : "{0}% van alle gebruikers",
     "Active users" : "Actieve gebruikers",
