@@ -34,6 +34,7 @@ OC.L10N.register(
     "Password" : "Pasahitza",
     "Database name" : "Datu-basearen izena",
     "Cancel" : "Cancel",
+    "Test connection" : "Probatu konexioa",
     "Save" : "Save",
     "Copied" : "Kopiatuta",
     "Copy to clipboard" : "Kopiatu arbelera",
