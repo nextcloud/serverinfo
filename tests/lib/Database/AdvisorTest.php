@@ -31,8 +31,9 @@ class AdvisorTest extends \Test\TestCase {
 	/**
 	 * @param array<string, scalar|null> $status
 	 * @param array<string, scalar|null> $derived
+	 * @param array<string, scalar|null> $variables
 	 */
-	private function resultFor(string $ruleId, array $status, array $derived = []): RuleResult {
+	private function resultFor(string $ruleId, array $status, array $derived = [], array $variables = []): RuleResult {
 		// Well past Advisor::MIN_UPTIME_HOURS so the uptime gate never
 		// masks what a given test is actually asserting.
 		$status += ['Uptime' => 864000];
@@ -42,7 +43,7 @@ class AdvisorTest extends \Test\TestCase {
 			'Uptime_days' => (float)$status['Uptime'] / 86400.0,
 		];
 
-		$snapshot = new Snapshot(Snapshot::FLAVOUR_MARIADB, '11.8.8-MariaDB', $status, [], $derived);
+		$snapshot = new Snapshot(Snapshot::FLAVOUR_MARIADB, '11.8.8-MariaDB', $status, $variables, $derived);
 
 		foreach ($this->advisor->run(new Mysql(), $snapshot) as $result) {
 			if ($result->rule->id === $ruleId) {
@@ -87,6 +88,35 @@ class AdvisorTest extends \Test\TestCase {
 			['Slave_running' => 'OFF'],
 			['Replica_configured' => 1.0],
 		);
+
+		$this->assertSame(RuleResult::STATUS_FAIL, $result->status);
+	}
+
+	/**
+	 * Disk-backed temporary tables caused by TEXT or BLOB columns cannot be
+	 * avoided by raising the memory limits, so the warning only applies when
+	 * the configured limits are below the recommended values.
+	 */
+	public function testTmpDiskTablesPassesAtRecommendedLimit(): void {
+		$result = $this->resultFor('Created_tmp_disk_tables', [
+			'Created_tmp_disk_tables' => 30,
+			'Created_tmp_tables' => 100,
+		], [], [
+			'tmp_table_size' => '67108864',
+			'max_heap_table_size' => '67108864',
+		]);
+
+		$this->assertSame(RuleResult::STATUS_OK, $result->status);
+	}
+
+	public function testTmpDiskTablesFailsBelowRecommendedLimit(): void {
+		$result = $this->resultFor('Created_tmp_disk_tables', [
+			'Created_tmp_disk_tables' => 30,
+			'Created_tmp_tables' => 100,
+		], [], [
+			'tmp_table_size' => '33554432',
+			'max_heap_table_size' => '67108864',
+		]);
 
 		$this->assertSame(RuleResult::STATUS_FAIL, $result->status);
 	}
