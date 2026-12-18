@@ -261,7 +261,7 @@ OC.L10N.register(
     "Groups:" : "Groepen:",
     "Links:" : "Links:",
     "Emails:" : "E-mails:",
-    "Federated sent:" : "Gefedereerd verstuurd:",
+    "Federated sent:" : "Gefedereerd verzonden:",
     "Federated received:" : "Gefedereerd ontvangen:",
     "Talk conversations:" : "Talk-gesprekken:",
     "Runs" : "Uitvoeringen",
