@@ -118,7 +118,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 8.2.6
 	- license: MIT
 - semver
-	- version: 7.8.5
+	- version: 7.8.6
 	- license: ISC
 - serverinfo
 	- version: 8.0.0-dev.1
