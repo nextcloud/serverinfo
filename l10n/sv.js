@@ -410,7 +410,7 @@ OC.L10N.register(
     "Root helper report from" : "Root-hjälparrapport från",
     "Checking…" : "Kontrollerar …",
     "Check now" : "Kontrollera nu",
-    "Findings" : "Fynd",
+    "Findings" : "Identifierade problem",
     "The database checks could not be run." : "Databaskontrollerna kunde inte köras.",
     "Database checks" : "Databaskontroller",
     "Database connection settings" : "Inställningar för databasanslutning",
