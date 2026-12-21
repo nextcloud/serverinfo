@@ -212,7 +212,7 @@ OC.L10N.register(
     "Disabled" : "Inaktiverad",
     "Enabled, {used} of {total} buffer used" : "Aktiverad, {used} av {total} buffert används",
     "OPcache" : "OPcache",
-    "Hit rate" : "Träfffrekvens",
+    "Hit rate" : "Andel träffar",
     "Cached scripts" : "Cachade skript",
     "These numbers describe the PHP process handling this request. Other FPM pools or the CLI keep their own OPcache." : "Dessa siffror beskriver PHP-processen som hanterar den här begäran. Andra FPM-pooler eller CLI har sin egen OPcache.",
     "Revalidate frequency:" : "Valideringsfrekvens:",
