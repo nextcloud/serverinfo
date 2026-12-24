@@ -40,6 +40,7 @@ OC.L10N.register(
     "Disabled" : "I/E çaktivizuar",
     "seconds" : "sekonda",
     "Yes" : "Po",
+    "No" : "Jo",
     "PHP extensions" : "Zgjerimet e PHP",
     "Unlimited" : "E palimituar",
     "PHP" : "PHP",
