@@ -207,7 +207,7 @@ final class Mysql implements RuleSet {
 			category: 'Memory',
 			severity: Rule::SEVERITY_WARNING,
 			formula: 'Created_tmp_disk_tables / Created_tmp_tables * 100',
-			test: 'value > 25',
+			test: 'value > 25 && (tmp_table_size < 67108864 || max_heap_table_size < 67108864)',
 			issue: 'A large share of temporary tables are being created on disk instead of in memory.',
 			recommendation: 'Increase tmp_table_size and max_heap_table_size to keep more temp tables in memory.',
 			justification: '%s%% of temp tables ended up on disk.',
@@ -219,7 +219,7 @@ final class Mysql implements RuleSet {
 				configKey: 'tmp_table_size',
 				configFile: 'my.cnf',
 			),
-			requires: ['Created_tmp_disk_tables', 'Created_tmp_tables'],
+			requires: ['Created_tmp_disk_tables', 'Created_tmp_tables', 'tmp_table_size', 'max_heap_table_size'],
 		);
 
 		// ── Table cache ─────────────────────────────────────────────
