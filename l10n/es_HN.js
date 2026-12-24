@@ -1,6 +1,7 @@
 OC.L10N.register(
     "serverinfo",
     {
+    "View" : "Ver",
     "System" : "Sistema",
     "Unknown" : "Desconocido",
     "Monitoring" : "Monitoreo",
@@ -29,7 +30,11 @@ OC.L10N.register(
     "Total" : "Total",
     "Authentication" : "Autenticación",
     "Hostname" : "Nombre del servidor",
+    "{used} of {total}" : "{used} de {total}",
+    "{used} of {max}" : "{used} de {max}",
     "Disabled" : "Deshabilitado",
+    "Yes" : "Sí",
+    "No" : "No",
     "PHP extensions" : "Extensiones de PHP",
     "Unlimited" : "Ilimitado",
     "PHP" : "PHP",
@@ -37,6 +42,7 @@ OC.L10N.register(
     "Upload max size:" : "Tamaño máximo de carga:",
     "Shares" : "Elementos compartido",
     "Users:" : "Usuarios:",
+    "Average" : "Promedio",
     "Temperature" : "Temperatura",
     "OK" : "OK",
     "Error" : "Error",
