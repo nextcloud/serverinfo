@@ -113,6 +113,7 @@ OC.L10N.register(
     "Source" : "Origen",
     "to" : "a",
     "Checked" : "Comprovat",
+    "Checking…" : "S'està comprovant…",
     "Try again" : "Torneu-ho a provar",
     "RAM: Total: {memTotalBytes}/Current usage: {memUsageBytes}" : "RAM: Total: {memTotalBytes}/Ús actual: {memUsageBytes}",
     "SWAP: Total: {swapTotalBytes}/Current usage: {swapUsageBytes}" : "SWAP: Total: {swapTotalBytes}/Ús actual: {swapUsageBytes}",
