@@ -1,6 +1,7 @@
 OC.L10N.register(
     "serverinfo",
     {
+    "View" : "Pogledaj",
     "Unknown" : "Nepoznato",
     "Mode" : "Način",
     "Warning" : "Upozorenje",
@@ -11,9 +12,12 @@ OC.L10N.register(
     "Database name" : "Naziv baze podataka",
     "Cancel" : "Cancel",
     "Save" : "Save",
+    "Copy to clipboard" : "Kopiraj u međuspremnik",
     "Close" : "Zatvori",
     "Total" : "Ukupno",
     "Authentication" : "Autentifikacija",
+    "{used} of {total}" : "{used} od {total}",
+    "{used} of {max}" : "{used} od {max}",
     "Disabled" : "Onemogućeno",
     "seconds" : "sekundi",
     "Yes" : "Da",
