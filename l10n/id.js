@@ -76,6 +76,7 @@ OC.L10N.register(
     "IPv6:" : "IPv6:",
     "{used} of {total}" : "{used} dari {total}",
     "Keys" : "Kunci",
+    "{used} of {max}" : "{used} dari {max}",
     "Disabled" : "Dinonaktifkan",
     "seconds" : "detik",
     "Yes" : "Ya",
