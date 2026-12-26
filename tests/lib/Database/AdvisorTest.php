@@ -14,6 +14,7 @@ use OCA\ServerInfo\Database\ExpressionEvaluator;
 use OCA\ServerInfo\Database\RuleResult;
 use OCA\ServerInfo\Database\RuleSet\Mysql;
 use OCA\ServerInfo\Database\Snapshot;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Log\LoggerInterface;
 
@@ -133,5 +134,45 @@ class AdvisorTest extends \Test\TestCase {
 		);
 
 		$this->assertSame(RuleResult::STATUS_OK, $result->status);
+	}
+
+	/**
+	 * FLUSH STATUS sets the counters back to zero but not the uptime, so the
+	 * uptime gate does not catch it.  A ratio over a counter that is still zero
+	 * says nothing about the server and must not raise an alert.
+	 *
+	 * @param array<string, scalar|null> $status
+	 */
+	#[DataProvider('zeroDenominatorProvider')]
+	public function testRatioSkippedOnZeroDenominator(string $ruleId, array $status): void {
+		$result = $this->resultFor($ruleId, $status);
+
+		$this->assertSame(RuleResult::STATUS_SKIPPED, $result->status);
+		$this->assertStringContainsString('Not enough data', (string)$result->skipReason);
+		$this->assertNull($result->value);
+	}
+
+	/**
+	 * @return array<string, array{string, array<string, scalar|null>}>
+	 */
+	public static function zeroDenominatorProvider(): array {
+		return [
+			'ratio' => ['Table_locks_waited', ['Table_locks_waited' => 0, 'Table_locks_immediate' => 0]],
+			'ratio with a non-zero numerator' => ['Sort_merge_passes', ['Sort_merge_passes' => 3, 'Sort_scan' => 0]],
+			'hit rate, subtracted from 100' => [
+				'Innodb_buffer_pool_hit_rate',
+				['Innodb_buffer_pool_reads' => 0, 'Innodb_buffer_pool_read_requests' => 0],
+			],
+		];
+	}
+
+	/**
+	 * Once the denominator counts something, the same ratio is judged again.
+	 */
+	public function testRatioFailsOnNonZeroDenominator(): void {
+		$result = $this->resultFor('Table_locks_waited', ['Table_locks_waited' => 5, 'Table_locks_immediate' => 100]);
+
+		$this->assertSame(RuleResult::STATUS_FAIL, $result->status);
+		$this->assertSame(5.0, $result->value);
 	}
 }
