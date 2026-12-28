@@ -26,6 +26,7 @@ OC.L10N.register(
     "Database name" : "Nombre de la base de datos",
     "Cancel" : "Cancel",
     "Save" : "Save",
+    "Copied" : "Copied",
     "Copy to clipboard" : "Copiar al portapapeles",
     "Close" : "Cerrar",
     "Available" : "Disponible",

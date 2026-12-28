@@ -28,6 +28,7 @@ OC.L10N.register(
     "Database name" : "Datubāzes nosaukums",
     "Cancel" : "Cancel",
     "Save" : "Save",
+    "Copied" : "Copied",
     "Copy to clipboard" : "Kopēt starpliktuvē",
     "Close" : "Aizvērt",
     "Used" : "Izmantots",

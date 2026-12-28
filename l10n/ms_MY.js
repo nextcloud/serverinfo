@@ -18,6 +18,7 @@ OC.L10N.register(
     "Database name" : "Nama pangkalan data",
     "Cancel" : "Cancel",
     "Save" : "Save",
+    "Copied" : "Copied",
     "Copy to clipboard" : "Salin ke papan keratan",
     "Close" : "Tutup",
     "{used} of {total} used" : "{used} daripada {total} digunakan",

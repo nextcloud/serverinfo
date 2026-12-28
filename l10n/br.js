@@ -16,6 +16,7 @@ OC.L10N.register(
     "Database name" : "Roadennoù-diaz an anvioù",
     "Cancel" : "Cancel",
     "Save" : "Save",
+    "Copied" : "Copied",
     "Close" : "Serriñ",
     "Available" : "Vak",
     "Status" : "Statud",
