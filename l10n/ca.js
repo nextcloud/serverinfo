@@ -6,7 +6,7 @@ OC.L10N.register(
     "Database configuration" : "Configuració de la base de dades",
     "Unknown" : "Desconegut",
     "Monitoring" : "Monitorització",
-    "Monitoring app with useful server information" : "Aplicació per monitoritzar amb informació útil del servidor",
+    "Monitoring app with useful server information" : "Aplicació per a monitoritzar amb informació útil del servidor",
     "Active users" : "Usuaris actius",
     "Last hour" : "Última hora",
     "Webcron" : "Webcron",

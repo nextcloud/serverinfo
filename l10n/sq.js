@@ -26,6 +26,7 @@ OC.L10N.register(
     "Database name" : "Emër baze të dhënash",
     "Cancel" : "Cancel",
     "Save" : "Save",
+    "Copied" : "Copied",
     "Copy to clipboard" : "Kopjo në dërrasë ",
     "Close" : "Mbylleni",
     "Available" : "i disponueshëm",

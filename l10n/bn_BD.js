@@ -11,6 +11,7 @@ OC.L10N.register(
     "Database name" : "ডাটাবেজের নাম",
     "Cancel" : "Cancel",
     "Save" : "Save",
+    "Copied" : "Copied",
     "Close" : "বন্ধ",
     "Details" : "বিসতারিত",
     "Hostname" : "হোস্টনেম",

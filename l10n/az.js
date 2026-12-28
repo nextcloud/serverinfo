@@ -14,6 +14,7 @@ OC.L10N.register(
     "User" : "User",
     "Cancel" : "Cancel",
     "Save" : "Save",
+    "Copied" : "Copied",
     "Close" : "Bağla",
     "Status" : "Status",
     "Details" : "Detallar",
