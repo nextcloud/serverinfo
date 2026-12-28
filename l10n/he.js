@@ -31,6 +31,7 @@ OC.L10N.register(
     "Database name" : "שם מסד הנתונים",
     "Cancel" : "Cancel",
     "Save" : "Save",
+    "Copied" : "Copied",
     "Copy to clipboard" : "העתקה ללוח הגזירים",
     "Close" : "סגירה",
     "Used" : "מנוצלים",

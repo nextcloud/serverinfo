@@ -15,6 +15,7 @@ OC.L10N.register(
     "Database name" : "Datebank Numm",
     "Cancel" : "Cancel",
     "Save" : "Save",
+    "Copied" : "Copied",
     "Copy to clipboard" : "An d'Tëschenoflag kopéieren",
     "Close" : "Zoumaachen",
     "Available" : "Disponibel",

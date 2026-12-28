@@ -21,6 +21,7 @@ OC.L10N.register(
     "Database name" : "Databasenamn",
     "Cancel" : "Avbryt",
     "Save" : "Save",
+    "Copied" : "Copied",
     "Copy to clipboard" : "Kopiert til utklippstavla",
     "Close" : "Lukk",
     "Status" : "Status",

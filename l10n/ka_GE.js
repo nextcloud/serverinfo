@@ -23,6 +23,7 @@ OC.L10N.register(
     "Database name" : "მონაცემთა ბაზის სახელი",
     "Cancel" : "Cancel",
     "Save" : "Save",
+    "Copied" : "Copied",
     "Copy to clipboard" : "კოპირება ბუფერში",
     "Close" : "დახურვა",
     "Status" : "სტაუტის",

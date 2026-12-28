@@ -16,6 +16,7 @@ OC.L10N.register(
     "Database name" : "डेटाबेस नाम",
     "Cancel" : "Cancel",
     "Save" : "Save",
+    "Copied" : "Copied",
     "Copy to clipboard" : "क्लिपबोर्ड पर कॉपी करें",
     "Close" : "Close",
     "{used} of {total} used" : "{total} में से {used} उपयोग किया गया",

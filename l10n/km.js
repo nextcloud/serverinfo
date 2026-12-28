@@ -12,6 +12,7 @@ OC.L10N.register(
     "Database name" : "ឈ្មោះ​មូលដ្ឋាន​ទិន្នន័យ",
     "Cancel" : "Cancel",
     "Save" : "Save",
+    "Copied" : "Copied",
     "Close" : "បិទ",
     "Details" : "ព័ត៌មាន​លម្អិត",
     "Disabled" : "បាន​បិទ",

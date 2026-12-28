@@ -33,6 +33,7 @@ OC.L10N.register(
     "Database name" : "Име на базата данни",
     "Cancel" : "Cancel",
     "Save" : "Save",
+    "Copied" : "Copied",
     "Copy to clipboard" : "Копиране в клипборда",
     "Close" : "Затваряне",
     "Used" : "Заети",

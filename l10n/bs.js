@@ -12,6 +12,7 @@ OC.L10N.register(
     "Database name" : "Naziv baze podataka",
     "Cancel" : "Cancel",
     "Save" : "Save",
+    "Copied" : "Copied",
     "Copy to clipboard" : "Kopiraj u međuspremnik",
     "Close" : "Zatvori",
     "Total" : "Ukupno",

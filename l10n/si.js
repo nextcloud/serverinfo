@@ -7,6 +7,7 @@ OC.L10N.register(
     "User" : "පරිශීලක",
     "Cancel" : "Cancel",
     "Save" : "Save",
+    "Copied" : "Copied",
     "Close" : "වසන්න",
     "Available" : "ඇත",
     "Files" : "ගොනු",
