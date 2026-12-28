@@ -25,6 +25,7 @@ OC.L10N.register(
     "Database name" : "Datumbaza nomo",
     "Cancel" : "Cancel",
     "Save" : "Save",
+    "Copied" : "Copied",
     "Copy to clipboard" : "Kopii tondejen",
     "Close" : "Malfermi",
     "Used" : "Uzitaj",
