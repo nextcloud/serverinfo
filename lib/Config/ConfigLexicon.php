@@ -30,6 +30,9 @@ class ConfigLexicon implements ILexicon {
 
 	public const STATISTICS_CACHE_TTL = 'statistics_cache_ttl';
 
+	public const SIZE_USER_FILES = 'size_user_files';
+	public const SIZE_USER_TRASHBIN = 'size_user_trashbin';
+
 	public const CACHED_OS_FIRST_SEEN = 'cached_os_first_seen';
 	public const CACHED_OS_PHP_PROCESS = 'cached_os_php_process';
 	public const CACHED_OS_PHP_OUTDATED_SINCE = 'cached_os_php_outdated_since';
@@ -83,6 +86,18 @@ class ConfigLexicon implements ILexicon {
 				ValueType::INT,
 				60 * 60 * 6,
 				'How often the background job statistics are recomputed, in seconds',
+			),
+			new Entry(
+				self::SIZE_USER_FILES,
+				ValueType::INT,
+				0,
+				'Total size of the files of all users in bytes, as collected by OCA\ServerInfo\Jobs\UpdateStorageStats',
+			),
+			new Entry(
+				self::SIZE_USER_TRASHBIN,
+				ValueType::INT,
+				0,
+				'Total size of the trash bins of all users in bytes, as collected by OCA\ServerInfo\Jobs\UpdateStorageStats',
 			),
 			new Entry(
 				self::CACHED_DB_CHECK,
