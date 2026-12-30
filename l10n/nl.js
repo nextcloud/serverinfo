@@ -247,7 +247,7 @@ OC.L10N.register(
     "Active processes:" : "Actieve processen:",
     "Idle processes:" : "Inactieve processen:",
     "Listen queue:" : "Luisterwachtrij:",
-    "Slow requests:" : "Langzame aanvragen:",
+    "Slow requests:" : "Langzame verzoeken:",
     "Max listen queue:" : "Max. luisterwachtrij:",
     "Max active processes:" : "Max. actieve processen:",
     "Max children reached:" : "Max. aantal kindprocessen bereikt:",
