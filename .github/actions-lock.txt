@@ -15,4 +15,4 @@ c0309c46b2599b0b071961a28fa3e3e8 pr-feedback.yml
 af807299ccbec9756fe722607648bd46 psalm.yml
 5e9f2d17ce026870ff3644530d2405f6 reuse.yml
 abcb8206c3f6c5a9dc86cccf57846bfc update-nextcloud-ocp-approve-merge.yml
-96ff5f59dd2566b52a1c8b073441d09f update-nextcloud-ocp.yml
+f49fadcc0705a0f1a0ddd5335f8f1484 update-nextcloud-ocp.yml
