@@ -230,11 +230,11 @@ final class Mysql implements RuleSet {
 			category: 'Performance',
 			severity: Rule::SEVERITY_NOTICE,
 			formula: 'Table_open_cache_misses / (Table_open_cache_hits + Table_open_cache_misses) * 100',
-			test: 'value > 1',
-			issue: 'The table open cache is too small; tables are being opened from disk frequently.',
+			test: 'value > 1 && Open_tables >= table_open_cache * 0.9',
+			issue: 'The table open cache is nearly full and too small; tables are being opened from disk frequently.',
 			recommendation: 'Increase table_open_cache (and table_definition_cache) until the miss rate drops below 1%.',
-			justification: '%s%% of table opens missed the cache.',
-			justificationFormula: 'value',
+			justification: '%s%% of table opens missed the cache, which is nearly full (%s of %s tables open).',
+			justificationFormula: 'value, Open_tables, table_open_cache',
 			apply: new ApplyDescriptor(
 				variable: 'table_open_cache',
 				recommendedValue: static fn (Snapshot $s) => (string)max(
@@ -244,8 +244,9 @@ final class Mysql implements RuleSet {
 				runtimeWritable: true,
 				configKey: 'table_open_cache',
 				configFile: 'my.cnf',
+				note: 'If Opened_table_definitions keeps growing, raise table_definition_cache as well.',
 			),
-			requires: ['Table_open_cache_misses', 'Table_open_cache_hits'],
+			requires: ['Table_open_cache_misses', 'Table_open_cache_hits', 'Open_tables', 'table_open_cache'],
 		);
 
 		// ── InnoDB buffer pool ──────────────────────────────────────
@@ -680,13 +681,14 @@ final class Mysql implements RuleSet {
 			name: 'InnoDB log size very large',
 			category: 'InnoDB',
 			severity: Rule::SEVERITY_NOTICE,
-			formula: 'innodb_log_file_size / (1024 * 1024)',
-			test: 'value > 256',
-			issue: 'innodb_log_file_size is set above 256 MiB.',
+			formula: 'innodb_log_file_size / innodb_buffer_pool_size * 100',
+			// Up to 256 MiB is never "very large", however small the buffer pool.
+			test: 'value > 25 && innodb_log_file_size / (1024 * 1024) > 256',
+			issue: 'innodb_log_file_size is large relative to the buffer pool.',
 			recommendation: 'A very large log slows recovery after a crash; 25%% of the buffer pool is usually enough.',
-			justification: 'innodb_log_file_size is %s MiB.',
-			justificationFormula: 'round(value, 1)',
-			requires: ['innodb_log_file_size'],
+			justification: 'innodb_log_file_size is %s MiB, %s%% of the buffer pool.',
+			justificationFormula: 'innodb_log_file_size / (1024 * 1024), value',
+			requires: ['innodb_log_file_size', 'innodb_buffer_pool_size'],
 		);
 
 		// ── Nextcloud-specific database requirements ─────────────────
