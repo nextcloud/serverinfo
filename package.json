@@ -23,7 +23,7 @@
     "@nextcloud/router": "^3.2.0",
     "@nextcloud/vue": "^9.15.0",
     "chart.js": "^4.6.3",
-    "vue": "^3.5.47",
+    "vue": "^3.5.48",
     "vue-chartjs": "^5.3.7",
     "vue-material-design-icons": "^5.4.0"
   },
