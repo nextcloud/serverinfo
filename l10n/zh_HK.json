@@ -142,7 +142,7 @@
     "Configuration snippet" : "設定片段",
     "Add the following to your {file}, then restart the database." : "將以下內容加入你的 {file}，然後重新啟動資料庫。",
     "Copied" : "已複製",
-    "Copy to clipboard" : "複製到剪貼板",
+    "Copy to clipboard" : "複製到剪貼簿",
     "Could not copy to clipboard. Select the text above manually instead." : "無法複製到剪貼簿。請改為手動選取上方文字。",
     "Close" : "關閉",
     "{used} of {total} used" : "在 {total} 中使用了 {used}",
