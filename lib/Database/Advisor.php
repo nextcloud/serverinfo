@@ -147,6 +147,17 @@ class Advisor {
 
 		$valueFloat = is_bool($value) ? ($value ? 1.0 : 0.0) : $value;
 
+		// The evaluator turns a division by zero into INF.  The counter the
+		// formula divides by has not counted anything yet, which the uptime
+		// gate misses after FLUSH STATUS, so there is nothing to judge.
+		if (!is_finite($valueFloat)) {
+			return new RuleResult(
+				$rule,
+				RuleResult::STATUS_SKIPPED,
+				skipReason: 'Not enough data yet: the counter this check divides by is still zero.',
+			);
+		}
+
 		// `test` is evaluated against the same context augmented with
 		// `value`.  phpMyAdmin's rules consistently reference `value`
 		// as the result of `formula` so we follow that convention.

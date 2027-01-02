@@ -15,7 +15,7 @@ namespace OCA\ServerInfo\Database;
  * Three terminal states:
  *  - ok      — the rule passed; nothing to report.
  *  - fail    — the rule's `test` expression evaluated to true.
- *  - skipped — required snapshot keys missing, or evaluation threw.
+ *  - skipped — required snapshot keys missing, not enough data yet, or evaluation threw.
  */
 final class RuleResult implements \JsonSerializable {
 	public const STATUS_OK = 'ok';
